@@ -1,0 +1,79 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+:root {
+--sky-top: #071d35;
+--forest-dark: #082d35;
+--magic-glow: #65e6cf;
+}
+html, body {
+height: 100%;
+overflow: hidden;
+}
+body {
+font-family: georgia, "Times New Roman", serif;
+background-color: var(--sky-top);
+color: #fff;
+}
+#app {
+position: relative;
+height: 100vh;
+height: 100dvh;
+background:
+linear-gradient(180deg, rgba(7, 29, 53, 0.55), rgba(8, 45, 53, 0.78)),
+url("../assets/images/background.webp") center / cover no-repeat;
+}
+#star-canvas {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+}
+#greeting {
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 24px;
+}
+.eyebrow {
+font-size: 12px;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(--magic-glow);
+margin-bottom: 14px;
+animation: rise-in 1.6s ease 0.6s backwards;
+}
+#mobina-name {
+font-size: clamp(56px, 14vw, 110px);
+font-weight: 400;
+color: #fff;
+text-shadow:
+0 0 18px rgba(101, 230, 207, 0.55),
+0 0 60px rgba(101, 230, 207, 0.25);
+animation: rise-in 1.8s ease 1s backwards;
+}
+.massage {
+margin-top: 18px;
+font-size: clmap(17px, 4vw, 22px);
+font-style: italic;
+line-height: 1.9;
+color: rgba(255, 255, 255, 0.88);
+text-shadow: 0 1px 8px rgba(7, 29, 53, 0.8);
+animation: rise-in 1.8s ease 1.5s backwards;
+}
+@keyframes rise-in {
+from {
+opacity: 0;
+transform: translateY(22px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
