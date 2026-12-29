@@ -1,11 +1,11 @@
 const canvas = document.getElementById("star-canvas");
-const ctx = canvas.getcontext("2d");
+const ctx = canvas.getContext("2d");
 let width = 0;
 let height= 0;
 let stars = [];
 function resizeCanvas() {
 const dpr = window.devicePixelRatio || 1;
-width = window.innerwidth;
+width = window.innerWidth;
 height = window.innerHeight;
 canvas.width = width * dpr;
 canvas.height = height * dpr;
@@ -51,4 +51,4 @@ requestAnimationFrame(animateStars);
 }
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
-requestAnimation(animateStars);
+requestAnimationFrame(animateStars);
