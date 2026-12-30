@@ -48,7 +48,7 @@ const startY = Math.min(
 height * 0.1,
 height - lineHeight * 1.5 - 24
 );
-mctx.font = `italic ${fontSize}px Georgia`;
+mctx.font = `bold italic ${fontSize}px Georgia`;
 mctx.textAlign = "center";
 mctx.textBaseline = "middle";
 mctx.fillStyle = "#ffffff";
@@ -57,16 +57,16 @@ mctx.fillText("Happy Birthday", width / 2, startY + lineHeight);
 const pixels = mctx.getImageData(
 0, 0, width, height
 ).data;
-for (let y = 0; y < height; y += 5) {
-for (let x = 0; x < width; x += 5) {
+for (let y = 0; y < height; y += 3) {
+for (let x = 0; x < width; x += 3) {
 const alpha = pixels[(y * width + x) * 4 + 3];
 if (alpha > 100) {
 messageParticles.push({
 x,
 y,
-size: Math.random() * 0.65 + 0.45,
+size: Math.random() * 0.65 + 0.7,
 phase: Math.random() * Math.PI * 2,
-speed: Math.random() * 0.0005 + 0.0003
+speed: Math.random() * 2200
 });
 }
 }
@@ -113,20 +113,22 @@ ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
 ctx.fillStyle = `rgba(255,255,255,${star.opacity * glow})`;
 ctx.fill();
 });
-messageParticles.forEach(particle => {
-const glow =
-0.65 + Math.sin(time * particle.speed + particle.phase) * 0.25;
-ctx.beginPath();
-ctx.arc(
-particle.x,
-particle.y,
-particle.size,
-0,
-Math.PI * 2
+const messageDelay = 3000;
+const messageReveal = Math.min(
+1,
+Math.max(0, (time - messageDelay) / 700)
 );
-ctx.fillStyle = `rgba(210,255,249,${glow})`; 
-ctx.fill();
-});
+messageParticles.forEach(particle => {
+const elapsed = time - messageDelay - particle.revealDelay;
+const progress = Math.min(
+1,
+Math.max(0, elapsed / 700)
+);
+if (progress <= 0) return;
+const glow =
+0.78 + Math.sin(
+time * 0.0015 + particle.phase
+) * 0.18;
 orbitStars.forEach(star => {
 const angle = star.angle + time * star.speed;
 const x =
@@ -137,7 +139,7 @@ messageLayout.y +
 Math.sin(angle) * messageLayout.radiusY;
 const glow =
 0.55 + Math.sin(time * 0.001 + star.phase) * 0.25;
-drawSparkle(x, y, star.size, glow);
+drawSparkle(x, y, star.size, glow * messageReveal);
 });
 requestAnimationFrame(animateStars);
 }
