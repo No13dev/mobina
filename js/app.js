@@ -42,13 +42,13 @@ const mask = document.createElement("canvas");
 mask.width = width;
 mask.height = height;
 const mctx = mask.getContext("2d");
-const fontSize = Math.max(24, Math.min(42, width * 0.075));
+const fontSize = Math.max(22, Math.min(34, width * 0.065));
 const lineHeight = fontSize * 1.35;
 const startY = Math.min(
 height * 0.1,
 height - lineHeight * 1.5 - 24
 );
-mctx.font = `bold italic ${fontSize}px Georgia`;
+mctx.font = `italic ${fontSize}px Georgia`;
 mctx.textAlign = "center";
 mctx.textBaseline = "middle";
 mctx.fillStyle = "#ffffff";
@@ -57,16 +57,17 @@ mctx.fillText("Happy Birthday", width / 2, startY + lineHeight);
 const pixels = mctx.getImageData(
 0, 0, width, height
 ).data;
-for (let y = 0; y < height; y += 3) {
-for (let x = 0; x < width; x += 3) {
+for (let y = 0; y < height; y += 2.5) {
+for (let x = 0; x < width; x += 2.5) {
 const alpha = pixels[(y * width + x) * 4 + 3];
 if (alpha > 100) {
 messageParticles.push({
 x,
 y,
-size: Math.random() * 0.65 + 0.7,
+size: Math.random() * 0.25 + 0.45,
 phase: Math.random() * Math.PI * 2,
-speed: Math.random() * 2200
+speed: Math.random() * 0.0005 + 0.0003,
+revealDelay: Math.random() * 900
 });
 }
 }
@@ -113,23 +114,15 @@ ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
 ctx.fillStyle = `rgba(255,255,255,${star.opacity * glow})`;
 ctx.fill();
 });
-const messageDelay = 3000;
-const messageReveal = Math.min(
-1,
-Math.max(0, (time - messageDelay) / 700)
-);
+const messageElapsed = time - 3000;
 messageParticles.forEach(particle => {
 const elapsed = time - messageDelay - particle.revealDelay;
-const progress = Math.min(
-1,
-Math.max(0, elapsed / 700)
-);
-if (progress <= 0) return;
+if (elapsed <= 0) return;
+const fade = Math.min(1, elapsed / 650);
 const glow =
-0.78 + Math.sin(
-time * 0.0015 + particle.phase
-) * 0.18;
-const opacity = progress * glow;
+0.58 +
+Math.sin(time * particle.speed + particle.phase) * 0.18;
+const opacity = fade * glow;
 ctx.beginPath();
 ctx.arc(
 particle.x,
@@ -151,7 +144,11 @@ messageLayout.y +
 Math.sin(angle) * messageLayout.radiusY;
 const glow =
 0.55 + Math.sin(time * 0.001 + star.phase) * 0.25;
-drawSparkle(x, y, star.size, glow * messageReveal);
+const orbitOpacity = Math.min(
+1,
+Math.max(0, messageElapsed / 800)
+);
+drawSparkle(x, y, star.size, glow * orbitOpacity);
 });
 requestAnimationFrame(animateStars);
 }
