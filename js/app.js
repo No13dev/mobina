@@ -129,6 +129,18 @@ const glow =
 0.78 + Math.sin(
 time * 0.0015 + particle.phase
 ) * 0.18;
+const opacity = progress * glow;
+ctx.beginPath();
+ctx.arc(
+particle.x,
+particle.y,
+particle.size,
+0,
+Math.PI * 2
+);
+ctx.fillStyle = `rgba(210,255,249,${opacity})`;
+ctx.fill();
+});
 orbitStars.forEach(star => {
 const angle = star.angle + time * star.speed;
 const x =
