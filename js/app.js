@@ -45,7 +45,7 @@ const mctx = mask.getContext("2d");
 const fontSize = Math.max(24, Math.min(42, width * 0.075));
 const lineHeight = fontSize * 1.35;
 const startY = Math.min(
-height * 0.67,
+height * 0.1,
 height - lineHeight * 1.5 - 24
 );
 mctx.font = `italic ${fontSize}px Georgia`;
