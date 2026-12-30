@@ -116,7 +116,7 @@ ctx.fill();
 });
 const messageElapsed = time - 3000;
 messageParticles.forEach(particle => {
-const elapsed = time - messageDelay - particle.revealDelay;
+const elapsed = messageElapsed - particle.revealDelay;
 if (elapsed <= 0) return;
 const fade = Math.min(1, elapsed / 650);
 const glow =
